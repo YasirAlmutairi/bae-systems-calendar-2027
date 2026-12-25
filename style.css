@@ -231,3 +231,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.mobile-nav,.dashboard-tools,.settings-dialog{display:none!important}}
+@media screen {
+[data-theme="dark"] :is(.connect-later,.secondary-button,.delete-button,.nav-btn){background:var(--white);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] :is(.connect-later,.secondary-button,.nav-btn):hover{background:#2c3744}
+[data-theme="dark"] .delete-button:hover{background:#3a2530;color:#ff9bab}
+}
