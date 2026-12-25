@@ -4,20 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><script>try{document.documentElement.dataset.theme=localStorage.getItem("bae-calendar-theme")==="dark"?"dark":"light"}catch{}</script>
 <meta name="description" content="Interactive Saudi Arabia 2027 Gregorian and Hijri aviation calendar.">
+<link rel="canonical" href="https://yasir2143.github.io/bae-systems-calendar-2027/">
+<meta property="og:url" content="https://yasir2143.github.io/bae-systems-calendar-2027/">
 <title>BAE Systems in Saudi Arabia | 2027 Calendar</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BAE Calendar"><link rel="apple-touch-icon" href="app-icon-180.png">
 <link rel="icon" type="image/png" href="app-icon-192.png">
-<link rel="stylesheet" href="style.css?v=13.1">
+<link rel="stylesheet" href="style.css?v=14.0">
 </head>
 <body>
 <a class="skip-link" href="#calendar-section" data-t="skipCalendar">Skip to calendar</a>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="BAE Systems calendar"><span class="wordmark" translate="no">BAE SYSTEMS</span><span class="brand-region" data-t="region">Saudi Arabia</span></a><nav class="top-nav" aria-label="Page sections"><a href="#top" data-nav="top" data-t="navHome">Home</a><a href="#calendar-section" data-nav="calendar-section" data-t="title">Calendar</a><a href="#dates-section" data-nav="dates-section" data-t="navHolidays">Key dates</a><a href="#appointments" id="appointmentsNav" data-nav="appointments" data-t="navAppointments">My appointments</a><button type="button" class="settings-open desktop-settings" data-t="navSettings">Settings</button></nav>
-  <div class="head-actions"><button type="button" id="themeToggle" class="outline theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8.5 8.5 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="outline" id="lang" aria-label="Switch language">العربية</button><button class="calendar-add" id="calendarAdd" aria-label="Add to calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v3m14-3v3M3 9h18M4 6h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 12v6m-3-3h6"/></svg><span data-t="addCalendar">Add to calendar</span></button><button class="print" id="print" aria-label="Print calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg><span data-t="print">Print calendar</span></button></div>
-</header><nav class="mobile-nav" aria-label="Navigation"><a href="#top" data-nav="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span data-t="navHome">Home</span></a><a href="#calendar-section" data-nav="calendar-section"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-t="title">Calendar</span></a><a href="#dates-section" data-nav="dates-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span data-t="navHolidays">Holidays</span></a><a href="#appointments" data-nav="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M8 11h8m-8 5h5"/></svg><span data-t="navAppointments">Appointments</span></a><button type="button" class="settings-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="8"/></svg><span data-t="navSettings">Settings</span></button></nav>
+  <a class="brand" href="#calendar-section" aria-label="BAE Systems calendar"><span class="wordmark" translate="no">BAE SYSTEMS</span><span class="brand-region" data-t="region">Saudi Arabia</span></a><nav class="top-nav" aria-label="Page sections"><a href="#calendar-section" data-nav="calendar-section" data-t="title">Calendar</a><a href="#dates-section" data-nav="dates-section" data-t="navHolidays">Key dates</a><a href="#appointments" id="appointmentsNav" data-nav="appointments" data-t="navAppointments">My Schedule</a><a href="#settings" data-nav="settings" data-t="navSettings">Settings</a></nav>
+  <div class="head-actions"><button class="print" id="print" aria-label="Print calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg><span data-t="print">Print calendar</span></button></div>
+</header><nav class="mobile-nav" aria-label="Navigation"><a href="#calendar-section" data-nav="calendar-section"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-t="title">Calendar</span></a><a href="#dates-section" data-nav="dates-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span data-t="navHolidays">Holidays</span></a><a href="#appointments" data-nav="appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M8 11h8m-8 5h5"/></svg><span data-t="navAppointments">My Schedule</span></a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="8"/></svg><span data-t="navSettings">Settings</span></a></nav>
 <main id="top">
+<div id="calendarPage" data-page="calendar-section">
 <section class="hero" aria-label="2027 calendar">
   <div class="hero-copy">
     <div class="hero-year" aria-label="2027">2027<span class="year-mark"></span></div>
@@ -37,19 +40,16 @@
     <div class="overview-value"><strong class="overview-number holiday-number" id="holidayNumber">—</strong><div class="overview-detail"><strong id="holidayUnit"></strong><button type="button" id="holidayLink" class="holiday-link" hidden></button><span id="holidayDate"></span></div></div>
     <span class="overview-note" id="holidayStatus"></span>
   </article>
-  <article class="overview-card install-card">
-    <div class="overview-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 17h6M12 6v6m-3-3h6"/></svg><span data-t="appAccess">Calendar app</span></div>
-    <div class="install-content"><div><strong data-t="installTitle">Your calendar, one tap away</strong><span id="installStatus" class="overview-note" data-t="installSubtitle">Access it from your home screen.</span></div><div class="install-actions"><a id="safariInstall" class="install-button safari-launch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="safariInstall">Open in Safari &amp; install</span></a><button type="button" id="installApp" class="install-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg><span id="installButtonLabel" data-t="installButton">Add to Home Screen</span></button></div></div>
-  </article>
+
 </section>
 <section class="dashboard-tools" aria-label="Calendar tools">
 <div class="search-panel"><label for="calendarSearch" data-t="searchTitle">Search calendar</label><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="calendarSearch" autocomplete="off" placeholder="Date, holiday or appointment"><button type="button" id="clearSearch" class="search-clear" data-t="clearSearch" hidden>Clear</button></div><div id="searchResults" class="search-results" hidden><p id="searchCount" role="status"></p><div id="searchItems"></div></div></div>
-<div class="upcoming-panel"><div class="upcoming-head"><h2 data-t="upcoming">Upcoming appointments</h2><a href="#appointments" data-t="manageAppointments">Manage appointments</a></div><div id="upcomingList"></div></div>
+
 </section>
 <section id="calendar-section" class="calendar-section" aria-labelledby="calendar-title">
   <div class="section-heading"><div><h2 id="calendar-title" data-t="calendarTitle">Calendar overview</h2><p id="viewSub" data-t="selectDate">Select any date to view details.</p></div>
   <div class="view-switch" role="group" aria-label="Calendar view"><button id="yearBtn" aria-pressed="true" data-t="yearView">Full year</button><button id="monthBtn" aria-pressed="false" data-t="monthView">Month</button></div></div>
-  <div class="appointment-entry"><div class="appointment-entry-text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg><div><strong data-t="myAppointments">My appointments</strong><span id="appointmentsCount"></span></div></div><a href="#appointments" class="appointment-entry-link" data-t="manageAppointments">Manage appointments</a></div>
+
   <div id="layoutToolbar" class="layout-toolbar"><span data-t="layoutMode">Year layout</span><div class="layout-options" role="group" aria-label="Months per row">
   <button id="layoutAuto" class="layout-choice" data-layout="auto" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span data-t="layoutAuto">Auto</span></button>
   <button id="layoutThree" class="layout-choice" data-layout="3" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="5" height="14" rx="1"/><rect x="9.5" y="5" width="5" height="14" rx="1"/><rect x="17" y="5" width="5" height="14" rx="1"/></svg><span data-t="layoutThree">3 across</span></button>
@@ -62,15 +62,17 @@
   <div class="legend" id="legend" role="list"></div>
   <div id="calendarViewport" class="calendar-viewport"><div id="calendar" class="year-grid" aria-live="polite"></div></div>
 </section>
-<section class="subscription-strip" aria-label="Calendar subscription"><div><h2 data-t="calendarHelp">Calendar subscription</h2><p data-t="helpText">Subscribe once. Updates are delivered when your calendar app refreshes.</p></div><button id="inlineSubscribe" class="primary" data-t="addCalendar">Add to calendar</button></section>
-<section id="dates-section" class="dates-section">
- <div class="section-heading"><div><h2 data-t="important">Key dates</h2><p data-t="importantSub">National and Islamic occasions in 2027.</p></div></div>
+</div>
+
+<section id="dates-section" class="dates-section app-page" data-page="dates-section" hidden>
+ <div class="section-heading"><div><h1 data-t="navHolidays">Holidays</h1><p data-t="importantSub">National and Islamic occasions in 2027.</p></div></div>
  <div class="events-grid" id="events"></div>
  <p class="disclaimer" data-t="weekendNote">Friday–Saturday are marked in the calendar, not imported as weekly events. Employee shifts are not included without an approved roster.</p><p class="disclaimer" data-t="disclaimer">Design concept based on the supplied calendar. Hijri dates follow the Umm al-Qura calendar; religious and company holiday schedules are subject to official confirmation.</p>
 </section>
-<section id="appointments" class="appointments-page" aria-labelledby="appointmentsTitle" hidden>
-<a href="#calendar-section" class="back-to-calendar" data-t="backCalendar">Back to calendar</a>
-<div class="appointments-heading"><div><h1 id="appointmentsTitle" data-t="myAppointments">My appointments</h1><p data-t="appointmentsSub">Your personal appointments and remarks for 2027.</p></div><span class="private-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-t="privateDevice">Private on this device</span></span></div>
+<section id="appointments" data-page="appointments" class="appointments-page app-page" aria-labelledby="appointmentsTitle" hidden>
+
+<div class="appointments-heading"><div><h1 id="appointmentsTitle" data-t="navAppointments">My Schedule</h1><p data-t="appointmentsSub">Your personal appointments and remarks for 2027.</p></div><span class="private-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-t="privateDevice">Private on this device</span></span></div>
+<div class="upcoming-panel"><div class="upcoming-head"><h2 data-t="upcoming">Upcoming appointments</h2></div><div id="upcomingList"></div></div>
  <div class="appointments-layout">
  <section class="appointment-panel"><h2 id="appointmentFormTitle" data-t="newAppointment">New appointment</h2><p id="formDateHint" class="form-date-hint"></p>
  <form id="appointmentForm" autocomplete="off">
@@ -84,6 +86,10 @@
  </form><p class="appointment-privacy" data-t="localPrivacy">Stored in this browser only. Not shared or synced across devices.</p></section>
  <section class="appointment-panel"><div class="appointment-list-heading"><div><h2 data-t="savedAppointments">Saved appointments</h2><p id="appointmentListCount"></p></div><label class="appointment-filter"><span data-t="filterDate">Show</span><select id="appointmentFilter"><option value="all" data-t="allDates">All dates</option><option value="selected" data-t="selectedDate">Selected date</option></select></label></div><p id="appointmentNotice" class="appointment-notice" role="status" hidden></p><div id="appointmentList" class="appointment-list"></div></section>
  </div></section>
+<section id="settings" class="settings-page app-page" data-page="settings" aria-labelledby="settingsTitle" hidden><h1 id="settingsTitle" data-t="navSettings">Settings</h1><div class="settings-grid"><section class="settings-panel"><h2 data-t="preferences">Preferences</h2><div class="setting-row"><label for="settingsLanguage" data-t="language">Language</label><select id="settingsLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div><div class="setting-row"><label for="settingsTheme" data-t="appearance">Appearance</label><select id="settingsTheme"><option value="light" data-t="lightMode">Light mode</option><option value="dark" data-t="darkMode">Dark mode</option></select></div></section><section class="settings-panel settings-links"><h2 data-t="calendarHelp">Calendar subscription</h2><p data-t="helpText">Subscribe once. Updates are delivered when your calendar app refreshes.</p><button id="inlineSubscribe" class="primary" data-t="addCalendar">Add to calendar</button><div class="setting-divider"></div>  <article class="overview-card install-card">
+    <div class="overview-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 17h6M12 6v6m-3-3h6"/></svg><span data-t="appAccess">Calendar app</span></div>
+    <div class="install-content"><div><strong data-t="installTitle">Your calendar, one tap away</strong><span id="installStatus" class="overview-note" data-t="installSubtitle">Access it from your home screen.</span></div><div class="install-actions"><a id="safariInstall" class="install-button safari-launch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="safariInstall">Open in Safari &amp; install</span></a><button type="button" id="installApp" class="install-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg><span id="installButtonLabel" data-t="installButton">Add to Home Screen</span></button></div></div>
+  </article><div class="setting-divider"></div><h2 data-t="shareTitle">Share calendar</h2><p class="share-url" id="canonicalDisplay">https://yasir2143.github.io/bae-systems-calendar-2027/</p><button class="secondary-button" id="shareCalendar" type="button" data-t="shareButton">Share website</button><button class="secondary-button" id="copyWebsite" type="button" data-t="copyInstallLink">Copy website link</button><p id="shareStatus" role="status" hidden></p></section></div></section>
 </main>
 <footer><span class="wordmark" translate="no">BAE SYSTEMS</span><span data-t="footer">2027 calendar • Design concept</span><span class="footer-year">1448–1449 AH</span></footer>
 <div class="creator-credit"><span data-t="creatorCredit">Website design &amp; development © 2027 Yasir Almutairi</span></div>
@@ -94,16 +100,16 @@
     <h2 id="connectTitle" data-t="connectTitle">Add 2027 to your calendar?</h2>
     <p id="connectDescription" data-t="connectDescription">Add key occasions and holiday periods to the calendar on your device.</p>
     <div class="connect-note" data-t="connectNote">Your calendar app may ask you to confirm the import. No access to your existing events is needed.</div>
-    <div class="connect-actions"><a id="connectAccept" class="connect-accept" href="BAE-Systems-2027.ics" data-t="connectAccept">Yes, subscribe</a><button id="connectLater" class="connect-later" type="button" data-t="connectLater">Not now</button></div>
+    <div class="connect-actions"><a id="connectAccept" class="connect-accept" href="https://yasir2143.github.io/bae-systems-calendar-2027/BAE-Systems-2027.ics" data-t="connectAccept">Yes, subscribe</a><button id="connectLater" class="connect-later" type="button" data-t="connectLater">Not now</button></div>
     <div class="connect-alternatives">
       <button id="calendarCopy" type="button" data-t="copyCalendar">Copy subscription link</button>
-      <a id="calendarFile" href="BAE-Systems-2027.ics" download data-t="downloadCalendar">Download calendar file</a>
+      <a id="calendarFile" href="https://yasir2143.github.io/bae-systems-calendar-2027/BAE-Systems-2027.ics" download data-t="downloadCalendar">Download calendar file</a>
     </div>
     <p id="copyStatus" class="copy-status" aria-live="polite" hidden></p>
     <details class="manual-subscribe" id="manualSubscribe">
       <summary data-t="manualTitle">Calendar app didn’t open?</summary>
       <p data-t="manualSteps">On iPhone: open Calendar → Calendars → Add Calendar → Add Subscription Calendar. Copy and paste the secure link, then tap Find and Done.</p>
-      <input id="subscriptionUrl" name="subscription-url" type="url" autocomplete="off" spellcheck="false" class="subscription-url" readonly aria-label="Secure calendar subscription link" value="BAE-Systems-2027.ics" />
+      <input id="subscriptionUrl" name="subscription-url" type="url" autocomplete="off" spellcheck="false" class="subscription-url" readonly aria-label="Secure calendar subscription link" value="https://yasir2143.github.io/bae-systems-calendar-2027/BAE-Systems-2027.ics" />
       <p data-t="manualFirstEvent">The first highlighted event is on 10 January 2027. After subscribing, make sure the new calendar is selected.</p>
     </details>
     <a class="google-link" id="googleSubscribe" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer" data-t="subscribeGoogle">Subscribe in Google Calendar</a><p class="connect-footnote" data-t="connectFootnote">Google Calendar: add the copied URL under Other calendars → From URL on a computer. Provisional dates are marked tentative.</p>
@@ -116,9 +122,9 @@
   <div id="androidGuide" class="install-guide"><h3 data-t="androidTitle">Android</h3><ol><li data-t="android1">Open this website in Chrome.</li><li data-t="android2">Open the three-dot menu and select Install app or Add to Home screen.</li><li data-t="android3">Confirm the installation.</li></ol></div>
   <button id="installDone" class="dialog-done" data-t="done">Done</button></div>
 </dialog>
-<dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle"><div class="dialog-inner"><button class="close" id="settingsClose" aria-label="Close">×</button><h2 id="settingsTitle" data-t="navSettings">Settings</h2><div class="setting-row"><label for="settingsLanguage" data-t="language">Language</label><select id="settingsLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div><div class="setting-row"><label for="settingsTheme" data-t="appearance">Appearance</label><select id="settingsTheme"><option value="light" data-t="lightMode">Light mode</option><option value="dark" data-t="darkMode">Dark mode</option></select></div><div class="setting-row"><label for="settingsLayout" data-t="layoutMode">Year layout</label><select id="settingsLayout"><option value="month" data-t="monthView">Month</option><option value="auto" data-t="layoutAuto">Auto</option><option value="3" data-t="layoutThree">3 across</option><option value="4" data-t="layoutFour">4 across</option></select></div><div class="setting-row"><label for="settingsHijri" data-t="showHijri">Show Hijri dates</label><input type="checkbox" id="settingsHijri"></div><div class="setting-row"><label for="settingsHolidays" data-t="showHolidays">Highlight holidays</label><input type="checkbox" id="settingsHolidays"></div><div class="settings-actions"><button id="settingsConnect" type="button" class="primary" data-t="addCalendar">Add to calendar</button><button id="settingsInstall" type="button" class="secondary-button" data-t="installButton">Add to Home Screen</button></div><button class="dialog-done" id="settingsDone" data-t="done">Done</button></div></dialog>
-<script src="dashboard-core.js?v=13.0"></script>
-<script src="calendar-data.js?v=13.0"></script>
-<script src="appointments-core.js?v=13.0"></script>
-<script src="calendar.js?v=13.0"></script>
+
+<script src="dashboard-core.js?v=14.0"></script>
+<script src="calendar-data.js?v=14.0"></script>
+<script src="appointments-core.js?v=14.0"></script>
+<script src="calendar.js?v=14.0"></script>
 </body></html>

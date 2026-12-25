@@ -36,9 +36,8 @@ Object.assign(copy.ar,{safariInstall:"فتح في Safari والتثبيت",openS
 Object.assign(copy.en,{darkMode:"Dark mode",lightMode:"Light mode"});
 Object.assign(copy.ar,{darkMode:"الوضع الليلي",lightMode:"الوضع العادي"});
 const t=k=>copy[state.lang][k]||k;
-const CALENDAR_ORIGIN=location.origin;
-const calendarPath=()=>new URL(state.lang==="ar"?"BAE-Systems-2027-AR.ics":"BAE-Systems-2027.ics",location.href).pathname;
-const calendarUrl=()=>CALENDAR_ORIGIN+calendarPath();
+const SITE_URL="https://yasir2143.github.io/bae-systems-calendar-2027/";
+const calendarUrl=()=>new URL(state.lang==="ar"?"BAE-Systems-2027-AR.ics":"BAE-Systems-2027.ics",SITE_URL).href;
 const locale=()=>state.lang==="ar"?"ar-SA-u-ca-gregory":"en-GB";
 const hl=()=>state.lang==="ar"?"ar-SA-u-ca-islamic-umalqura":"en-u-ca-islamic-umalqura";
 const dateFormat=(d,opts)=>fmt(locale(),opts).format(d);
@@ -70,11 +69,9 @@ function monthCard(m){
 function render(){
  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
- $("lang").textContent=state.lang==="en"?"العربية":"English";
- $("connectLang").textContent=$("lang").textContent;
- $("calendarAdd").setAttribute("aria-label",t("addCalendar"));$("calendarAdd").title=t("addCalendar");
+ $("connectLang").textContent=state.lang==="en"?"العربية":"English";
  $("connectAccept").href=calendarUrl().replace(/^https:/,"webcal:");
- $("calendarFile").href=calendarPath();
+ $("calendarFile").href=calendarUrl();
  $("subscriptionUrl").value=calendarUrl();
  $("copyStatus").hidden=true;
  $("yearBtn").setAttribute("aria-pressed",state.view==="year");
@@ -90,13 +87,13 @@ function render(){
  if(appointments.length){const item=elem("div","legend-item personal-legend");item.setAttribute("role","listitem");item.append(elem("span","personal-swatch"),elem("span",null,t("personalMark")));$("legend").append(item)}
  $("events").replaceChildren(...keyEvents.map(e=>{const b=elem("button","event-card "+e.type);b.type="button";const end=new Date(new Date(e.event.endExclusive+"T12:00:00Z").getTime()-86400000);const range=dateFormat(e.date,{day:"numeric",month:"short"})+(key(end)!==key(e.date)?" – "+dateFormat(end,{day:"numeric",month:"short"}):"");b.append(elem("span","event-status",t(e.event.status==="CONFIRMED"?"confirmed":"tentative")),elem("div","event-date",range),elem("div","event-label",t(e.label)),elem("div","event-hijri",hFormat(e.date,{day:"numeric",month:"long",year:"numeric"})));b.onclick=()=>openDate(e.date);return b}));
  $("googleSubscribe").href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl";
- $("calendarAdd").title=t("addCalendar");$("print").setAttribute("aria-label",t("print"));$("closeDialog").setAttribute("aria-label",state.lang==="ar"?"إغلاق":"Close");$("prev").setAttribute("aria-label",state.lang==="ar"?"الشهر السابق":"Previous month");$("next").setAttribute("aria-label",state.lang==="ar"?"الشهر التالي":"Next month");$("monthSelect").setAttribute("aria-label",state.lang==="ar"?"اختر الشهر":"Select month");renderAppointments();renderLayout();renderDashboard();renderSearch();renderSettings();
+ $("print").setAttribute("aria-label",t("print"));$("closeDialog").setAttribute("aria-label",state.lang==="ar"?"إغلاق":"Close");$("prev").setAttribute("aria-label",state.lang==="ar"?"الشهر السابق":"Previous month");$("next").setAttribute("aria-label",state.lang==="ar"?"الشهر التالي":"Next month");$("monthSelect").setAttribute("aria-label",state.lang==="ar"?"اختر الشهر":"Select month");renderAppointments();renderLayout();renderDashboard();renderSearch();renderSettings();
 
 }
 function setView(view,m=state.month){state.view=view;state.month=m;render();}
 function openDate(date){dialogDate=key(date);const rec=daily.get(key(date));$("dialogTitle").textContent=dateFormat(date,{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("dialogHijri").textContent=hFormat(date,{day:"numeric",month:"long",year:"numeric"});const items=rec.labels.length?rec.labels:["day"];$("dialogEvents").replaceChildren(...items.map(c=>{const el=elem("div","dialog-event");if(c!=="day")el.append(elem("span","swatch "+c));el.append(elem("span",null,t(c)));const e=rec.events.find(e=>e.type===c);if(e)el.append(elem("span","date-status",t(e.status==="CONFIRMED"?"confirmed":"tentative")));return el}));renderDateAppointments(dialogDate);if(!$("dateDialog").open)$("dateDialog").showModal();}
 function changeLanguage(){state.lang=state.lang==="en"?"ar":"en";try{localStorage.setItem("bae-calendar-language",state.lang)}catch{}render()}
-$("lang").onclick=changeLanguage;$("connectLang").onclick=changeLanguage;
+$("connectLang").onclick=changeLanguage;
 $("yearBtn").onclick=()=>setView("year");$("monthBtn").onclick=()=>setView("month");$("prev").onclick=()=>setView("month",Math.max(0,state.month-1));$("next").onclick=()=>setView("month",Math.min(11,state.month+1));$("monthSelect").onchange=e=>{if(e.target.value!=="")setView("month",Number(e.target.value))};
 $("hijriToggle").onchange=e=>{state.hijri=e.target.checked;render()};$("holidayToggle").onchange=e=>{state.highlight=e.target.checked;render()};
 $("closeDialog").onclick=$("done").onclick=()=>$("dateDialog").close();$("dateDialog").addEventListener("click",e=>{if(e.target===$("dateDialog"))$("dateDialog").close()});
@@ -110,7 +107,7 @@ const preferenceKey="bae-calendar-2027-import-choice-v2";
 function saveChoice(choice){try{localStorage.setItem(preferenceKey,choice)}catch{}}
 function hasChoice(){try{return !!localStorage.getItem(preferenceKey)}catch{return false}}
 function showConnect(){if(!connectDialog.open)connectDialog.showModal()}
-$("calendarAdd").onclick=showConnect;
+
 $("connectAccept").addEventListener("click",()=>{saveChoice("requested");$("copyStatus").textContent=t("subscriptionRequested");$("copyStatus").hidden=false;$("manualSubscribe").open=true;});
 $("connectLater").onclick=()=>{saveChoice("later");connectDialog.close()};
 $("calendarFile").addEventListener("click",()=>{saveChoice("requested");connectDialog.close()});
@@ -134,9 +131,13 @@ function updateTimes(){const all=$("appointmentAllDay").checked;$("appointmentTi
 function updateFormDate(){const date=$("appointmentDate").value;$("formDateHint").textContent=acore.validDate(date)?dateFormat(dateObject(date),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+hFormat(dateObject(date),{day:"numeric",month:"long",year:"numeric"}):""}
 function resetForm(date=initialDate()){editingId=null;pendingDelete=null;errorKey="";$("appointmentForm").reset();$("appointmentDate").value=date;$("appointmentAllDay").checked=true;updateTimes();updateFormDate();renderFeedback()}
 function syncPage(){
- const visible=location.hash==="#appointments";document.documentElement.classList.toggle("appointment-view",visible);$("appointments").hidden=!visible;
- document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===(location.hash.slice(1)||"top"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(visible){$("appointmentsNav").setAttribute("aria-current","page");window.scrollTo({top:0,behavior:"instant"})}else $("appointmentsNav").removeAttribute("aria-current");
+ const raw=location.hash.slice(1),page=["dates-section","appointments","settings"].includes(raw)?raw:"calendar-section";
+ document.querySelectorAll("[data-page]").forEach(section=>section.hidden=section.dataset.page!==page);
+ document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("print").hidden=page!=="calendar-section";
+ document.documentElement.classList.remove("appointment-view");
+ if(raw==="top"){history.replaceState(history.state,"",location.pathname+location.search+"#calendar-section")}
+ window.scrollTo({top:0,behavior:"instant"});
 }
 function navigateAppointments(date,editId){if($("dateDialog").open)$("dateDialog").close();
  if(editId){const a=appointments.find(x=>x.id===editId);if(!a)return;resetForm(a.date);editingId=a.id;$("appointmentTitle").value=a.title;$("appointmentRemark").value=a.remark;$("appointmentAllDay").checked=a.allDay;$("appointmentStart").value=a.start||"09:00";$("appointmentEnd").value=a.end||"10:00";updateTimes()}
@@ -158,7 +159,7 @@ function appointmentCard(a,compact=false){
 }
 function renderAppointmentList(){const filtered=$("appointmentFilter").value==="selected",visible=filtered?acore.forDate(appointments,$("appointmentDate").value):acore.sorted(appointments);$("appointmentListCount").textContent=countText(visible.length);$("appointmentList").replaceChildren();if(visible.length)$("appointmentList").append(...visible.map(a=>appointmentCard(a)));else{const empty=elem("div","appointment-empty");empty.append(elem("h3",null,t("noAppointments")),elem("p",null,t(filtered?"emptyDate":"emptyAppointments")));$("appointmentList").append(empty)}}
 function renderDateAppointments(date){const items=acore.forDate(appointments,date);$("dialogAppointments").replaceChildren(...(items.length?items.map(a=>appointmentCard(a,true)):[elem("p","no-day-appointments",t("noDayAppointments"))]))}
-function renderAppointments(){$("appointmentsCount").textContent=countText(appointments.length);$("appointmentTitle").placeholder=t("titlePlaceholder");$("appointmentRemark").placeholder=t("remarkPlaceholder");$("appointmentFormTitle").textContent=t(editingId?"editAppointment":"newAppointment");$("appointmentSave").textContent=t(editingId?"updateAppointment":"saveAppointment");$("appointmentCancelEdit").hidden=!editingId;updateFormDate();renderAppointmentList();renderFeedback()}
+function renderAppointments(){$("appointmentTitle").placeholder=t("titlePlaceholder");$("appointmentRemark").placeholder=t("remarkPlaceholder");$("appointmentFormTitle").textContent=t(editingId?"editAppointment":"newAppointment");$("appointmentSave").textContent=t(editingId?"updateAppointment":"saveAppointment");$("appointmentCancelEdit").hidden=!editingId;updateFormDate();renderAppointmentList();renderFeedback()}
 function renderLayout(){
  const manual=state.view==="year"&&layout!=="auto";$("calendarViewport").classList.toggle("manual-layout",manual);
  $("calendar").dataset.layout=manual?layout:"auto";document.querySelectorAll(".layout-choice").forEach(b=>b.setAttribute("aria-pressed",state.view==="year"&&b.dataset.layout===layout));
@@ -170,21 +171,20 @@ $("appointmentAllDay").onchange=updateTimes;$("appointmentFilter").onchange=()=>
 $("appointmentForm").onsubmit=e=>{e.preventDefault();noticeKey="";errorKey="";try{const id=editingId||(globalThis.crypto?.randomUUID?.()||("a-"+Date.now()+"-"+Math.random().toString(36).slice(2)));const a=acore.makeAppointment({date:$("appointmentDate").value,title:$("appointmentTitle").value,remark:$("appointmentRemark").value,allDay:$("appointmentAllDay").checked,start:$("appointmentStart").value,end:$("appointmentEnd").value},id),changed=Boolean(editingId);if(!persistAppointments(appointments.filter(x=>x.id!==id).concat(a)))return;resetForm(a.date);noticeKey=changed?"updatedAppointment":"savedAppointment";render()}catch(e){errorKey=["invalidDate","invalidTitle","invalidRemark","invalidTime"].includes(e.message)?e.message:"saveError";renderFeedback()}};
 $("addDateAppointment").onclick=()=>{if(dialogDate)navigateAppointments(dialogDate)};
 addEventListener("hashchange",syncPage);
+document.querySelectorAll("[data-nav],.brand").forEach(a=>a.addEventListener("click",e=>{const target=a.getAttribute("href");if(location.hash===target){e.preventDefault();syncPage()}}));
 addEventListener("storage",e=>{if(e.key===acore.STORAGE_KEY||e.key===null){try{appointments=acore.load(localStorage);if(editingId&&!appointments.some(a=>a.id===editingId))resetForm($("appointmentDate").value);render();if($("dateDialog").open&&dialogDate)renderDateAppointments(dialogDate)}catch{}}});
 const dashboard=window.BAE_DASHBOARD;
 const ios=dashboard.appleMobile(navigator.userAgent,navigator.platform,navigator.maxTouchPoints),android=/Android/i.test(navigator.userAgent||"");
-const installationLinks=dashboard.installLinks(location.href);
+const installationLinks=dashboard.installLinks(SITE_URL);
 const installationRequested=new URL(location.href).searchParams.get("install")==="1";
 const standaloneMedia=matchMedia("(display-mode: standalone)");
 let deferredInstallPrompt=null,appInstalled=false;
 const isInstalled=()=>appInstalled||navigator.standalone===true||standaloneMedia.matches;
 function renderTheme(){
  const dark=document.documentElement.dataset.theme==="dark",label=t(dark?"lightMode":"darkMode");
- $("themeToggle").setAttribute("aria-pressed",String(dark));
- $("themeToggle").setAttribute("aria-label",label);$("themeToggle").title=label;
  document.querySelector('meta[name="theme-color"]').content=dark?"#151b23":"#ffffff";$("settingsTheme").value=dark?"dark":"light";
 }
-$("themeToggle").onclick=()=>{const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;try{localStorage.setItem("bae-calendar-theme",theme)}catch{}renderTheme()};
+function setTheme(theme){document.documentElement.dataset.theme=theme;try{localStorage.setItem("bae-calendar-theme",theme)}catch{}renderTheme()}
 function renderDashboard(){
  renderTheme();
  const today=dashboard.todayKey(),date=dateObject(today);
@@ -237,8 +237,8 @@ if("serviceWorker" in navigator&&window.isSecureContext&&window.top===window.sel
  addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));
 }
 
-Object.assign(copy.en,{navHome:"Home",navHolidays:"Holidays",navAppointments:"Appointments",navSettings:"Settings",searchTitle:"Search calendar",searchPlaceholder:"Date, holiday or appointment",clearSearch:"Clear",noResults:"No matching results",searchResults:"Results",upcoming:"Upcoming appointments",nothingUpcoming:"No upcoming appointments",language:"Language",appearance:"Appearance",searchDate:"Date",searchMonth:"Month",searchAppointment:"Appointment"});
-Object.assign(copy.ar,{navHome:"الرئيسية",navHolidays:"الإجازات",navAppointments:"المواعيد",navSettings:"الإعدادات",searchTitle:"البحث في التقويم",searchPlaceholder:"تاريخ أو إجازة أو موعد",clearSearch:"مسح",noResults:"لا توجد نتائج مطابقة",searchResults:"النتائج",upcoming:"المواعيد القادمة",nothingUpcoming:"لا توجد مواعيد قادمة",language:"اللغة",appearance:"المظهر",searchDate:"تاريخ",searchMonth:"شهر",searchAppointment:"موعد"});
+Object.assign(copy.en,{preferences:"Preferences",shareTitle:"Share calendar",shareButton:"Share website",shareCopied:"Website link copied.",navHolidays:"Holidays",navAppointments:"My Schedule",navSettings:"Settings",searchTitle:"Search calendar",searchPlaceholder:"Date, holiday or appointment",clearSearch:"Clear",noResults:"No matching results",searchResults:"Results",upcoming:"Upcoming appointments",nothingUpcoming:"No upcoming appointments",language:"Language",appearance:"Appearance",searchDate:"Date",searchMonth:"Month",searchAppointment:"Appointment"});
+Object.assign(copy.ar,{preferences:"التفضيلات",shareTitle:"مشاركة التقويم",shareButton:"مشاركة الموقع",shareCopied:"تم نسخ رابط الموقع.",navHolidays:"الإجازات",navAppointments:"مواعيدي",navSettings:"الإعدادات",searchTitle:"البحث في التقويم",searchPlaceholder:"تاريخ أو إجازة أو موعد",clearSearch:"مسح",noResults:"لا توجد نتائج مطابقة",searchResults:"النتائج",upcoming:"المواعيد القادمة",nothingUpcoming:"لا توجد مواعيد قادمة",language:"اللغة",appearance:"المظهر",searchDate:"تاريخ",searchMonth:"شهر",searchAppointment:"موعد"});
 function normalizeSearch(v){return String(v||"").toLowerCase().normalize("NFKD").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[أإآ]/g,"ا").replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).trim()}
 function renderSearch(){
  const input=$("calendarSearch"),q=normalizeSearch(input.value);input.placeholder=t("searchPlaceholder");$("clearSearch").hidden=!input.value;$("searchResults").hidden=!q;if(!q){$("searchItems").replaceChildren();return}
@@ -252,16 +252,12 @@ function renderSearch(){
  $("searchItems").replaceChildren(...hits.slice(0,15).map(h=>{const b=elem("button","search-result");b.type="button";b.append(elem("strong",null,h.label),elem("small",null,h.meta));b.onclick=h.action;return b}));
 }
 function renderUpcoming(today){const items=acore.sorted(appointments).filter(a=>a.date>=today).slice(0,3),root=$("upcomingList");root.replaceChildren(...(items.length?items.map(a=>{const b=elem("button","upcoming-item");b.type="button";b.append(elem("span","upcoming-date",dateFormat(dateObject(a.date),{day:"numeric",month:"short"})),elem("strong",null,a.title));b.onclick=()=>jumpToAppointmentDate(a);return b}):[elem("p","upcoming-empty",t("nothingUpcoming"))]));}
-function renderSettings(){$("settingsLanguage").value=state.lang;$("settingsTheme").value=document.documentElement.dataset.theme==="dark"?"dark":"light";$("settingsLayout").value=state.view==="month"?"month":layout;$("settingsHijri").checked=state.hijri;$("settingsHolidays").checked=state.highlight;$("settingsClose").setAttribute("aria-label",state.lang==="ar"?"إغلاق":"Close")}
+function renderSettings(){$("settingsLanguage").value=state.lang;$("settingsTheme").value=document.documentElement.dataset.theme==="dark"?"dark":"light"}
 $("calendarSearch").addEventListener("input",renderSearch);$("clearSearch").onclick=()=>{$("calendarSearch").value="";renderSearch();$("calendarSearch").focus()};
-const settings=$("settingsDialog");document.querySelectorAll(".settings-open").forEach(b=>b.onclick=()=>{renderSettings();settings.showModal()});
-$("settingsClose").onclick=$("settingsDone").onclick=()=>settings.close();settings.addEventListener("click",e=>{if(e.target===settings)settings.close()});
 $("settingsLanguage").onchange=()=>{if(state.lang!==$("settingsLanguage").value)changeLanguage()};
-$("settingsTheme").onchange=()=>{if(document.documentElement.dataset.theme!==$("settingsTheme").value)$("themeToggle").click()};
-$("settingsLayout").onchange=()=>{const v=$("settingsLayout").value;if(v==="month")setView("month");else document.querySelector('[data-layout="'+v+'"].layout-choice').click()};
-$("settingsHijri").onchange=()=>{$("hijriToggle").checked=$("settingsHijri").checked;state.hijri=$("settingsHijri").checked;render()};
-$("settingsHolidays").onchange=()=>{$("holidayToggle").checked=$("settingsHolidays").checked;state.highlight=$("settingsHolidays").checked;render()};
-$("settingsConnect").onclick=()=>{settings.close();showConnect()};$("settingsInstall").onclick=()=>{settings.close();$("installApp").click()};
+$("settingsTheme").onchange=()=>setTheme($("settingsTheme").value);
+$("copyWebsite").onclick=async()=>{const status=$("shareStatus");try{await navigator.clipboard.writeText(SITE_URL);status.textContent=t("shareCopied")}catch{status.textContent=SITE_URL}status.hidden=false};
+$("shareCalendar").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"BAE Systems Calendar 2027",url:SITE_URL});return}catch(e){if(e.name==="AbortError")return}}$("copyWebsite").click()};
 
 syncPage();
 
@@ -269,5 +265,5 @@ render();
 if(installationRequested&&!isInstalled()){
  const clean=new URL(location.href);clean.searchParams.delete("install");
  try{history.replaceState(history.state,"",clean.href)}catch{}
- showInstallGuide();
+ location.hash="settings";syncPage();showInstallGuide();
 }else if(!hasChoice())showConnect();

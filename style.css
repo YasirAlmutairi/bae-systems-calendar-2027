@@ -236,3 +236,62 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 [data-theme="dark"] :is(.connect-later,.secondary-button,.nav-btn):hover{background:#2c3744}
 [data-theme="dark"] .delete-button:hover{background:#3a2530;color:#ff9bab}
 }
+
+/* Four distinct application pages, one purpose per destination. */
+@media screen {
+  main:has(.app-page:not([hidden])){min-height:calc(100vh - 180px)}
+  .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-tools{grid-template-columns:1fr;margin-block:0 8px}
+  .dashboard-tools .search-panel{padding:12px 16px}
+  .search-panel>label{margin-bottom:6px}
+  .calendar-section{padding-top:16px}
+  .app-page{padding-block:8px 24px;scroll-margin:0}
+  .app-page h1{font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.035em;margin:0 0 18px;font-weight:760}
+  .app-page .section-heading h1,.appointments-heading h1{margin-bottom:4px}
+  .appointments-page .upcoming-panel{margin-bottom:16px}
+  .settings-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .settings-panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+  .settings-panel h2{font-size:17px;font-weight:750;margin:0 0 8px}
+  .settings-panel p{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.5}
+  .settings-panel .setting-row:last-child{border:0;padding-bottom:0}
+  .settings-links .install-card{padding:0;border:0;background:transparent!important;box-shadow:none}
+  .settings-links .install-content{display:grid;grid-template-columns:1fr;gap:10px}
+  .settings-links .install-content .install-actions{max-width:none;width:100%}
+  .settings-links .primary,.settings-links .secondary-button{width:100%;margin-block:4px}
+  .setting-divider{border-top:1px solid var(--line);margin-block:20px}
+  .share-url{word-break:break-all;direction:ltr;text-align:start;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper);font-size:12px!important}
+  .mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media screen and (max-width:1000px){
+  .topbar{min-height:58px;padding-block:8px;gap:12px}
+  .mobile-nav{padding:4px 6px max(7px,env(safe-area-inset-bottom))}
+  .mobile-nav a{min-height:50px;gap:4px;font-size:11px}
+  .mobile-nav a[aria-current=page] svg{background:color-mix(in srgb,var(--red) 10%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 10%,transparent);border-radius:5px}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:680px){
+  main{padding-top:12px}
+  .hero{min-height:116px;height:116px;display:grid;grid-template-columns:1fr 1fr}
+  .hero-copy,html[dir=rtl] .hero-copy{padding:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+  .hero-year,html[dir=rtl] .hero-year{align-self:flex-start!important;font-size:43px}
+  .hero h1{font-size:15px;line-height:1.15;margin:0;max-width:100%}
+  .hijri-range{font-size:11px;margin:0}
+  .hero-photo{height:116px;min-height:0}
+  .hero-photo img{height:auto;width:100%;min-width:100%;max-width:none;bottom:0}
+  .hero-photo figcaption{font-size:8px;bottom:5px;inset-inline:8px}
+  .hero-photo figcaption span:last-child{display:none}
+  .overview-grid{margin:10px 0;gap:8px}
+  .overview-card{padding:10px;gap:5px}
+  .overview-value{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:6px}
+  .overview-number{font-size:34px}
+  .overview-detail{font-size:11px}
+  .overview-detail>strong,.holiday-link{font-size:12px}
+  .overview-note{font-size:10px}
+  .settings-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .settings-panel{padding:14px}
+  .app-page{padding-top:5px}
+}
+@media print {
+  #calendarPage[hidden]{display:block!important}
+  .app-page,.dashboard-tools,.overview-grid,.mobile-nav{display:none!important}
+}
