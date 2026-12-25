@@ -300,13 +300,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
    lightly separated calendar controls. All application routes remain intact. */
 @media screen {
   .topbar{min-height:64px;box-shadow:none}
-  .hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);min-height:0;border-radius:10px;border:0;background:#151d25}
+  .hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);height:auto;min-height:0;border-radius:10px;border:0;background:#151d25}
   .hero-copy{padding:22px 30px;background:#151d25;justify-content:center}
   .hero-year{font-size:clamp(60px,8vw,108px);line-height:.92}
   .hero h1{font-size:clamp(22px,2.6vw,36px);margin:10px 0 3px;line-height:1.12}
   .hijri-range{font-size:15px;margin:0}
   .hero-photo{min-height:0;aspect-ratio:1086/390;align-self:center;width:100%;height:auto;background:#151d25}
-  .hero-photo img{width:100%;height:auto;bottom:0;left:0;filter:none}
+  .hero-photo img{width:100%;height:auto;bottom:0;left:0;right:auto;transform:none;filter:none}
   .hero-photo:before,html[dir=rtl] .hero-photo:before{background:linear-gradient(0deg,#111b25a6,transparent 28%)}
   .hero-photo figcaption{font-size:10px;bottom:10px;inset-inline:14px}
   .hero-photo figcaption span:last-child{font-size:10px}
