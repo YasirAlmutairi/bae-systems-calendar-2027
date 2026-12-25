@@ -1,0 +1,214 @@
+{
+  "year": 2027,
+  "weekend": [
+    5,
+    6
+  ],
+  "source": "Existing supplied 2027 calendar; company shifts and leave not independently confirmed.",
+  "events": [
+    {
+      "id": "bae-sa-2027-school-2027-01-10@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "school",
+      "start": "2027-01-10",
+      "endExclusive": "2027-01-15",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "School holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة مدرسية",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-ramadan-2027-02-08@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "ramadan",
+      "start": "2027-02-08",
+      "endExclusive": "2027-03-09",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Ramadan",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "شهر رمضان",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-founding-2027-02-22@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "founding",
+      "start": "2027-02-22",
+      "endExclusive": "2027-02-23",
+      "status": "CONFIRMED",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Saudi Founding Day",
+        "description": "National occasion. Company leave arrangements require official confirmation."
+      },
+      "ar": {
+        "summary": "يوم التأسيس",
+        "description": "مناسبة وطنية؛ ترتيبات إجازة الشركة تحتاج تأكيدًا رسميًا."
+      }
+    },
+    {
+      "id": "bae-sa-2027-fitr-2027-03-09@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "fitr",
+      "start": "2027-03-09",
+      "endExclusive": "2027-03-10",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Eid Al-Fitr",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "عيد الفطر",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-eid-2027-03-10@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "eid",
+      "start": "2027-03-10",
+      "endExclusive": "2027-03-12",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Eid holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة العيد",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-school-2027-05-09@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "school",
+      "start": "2027-05-09",
+      "endExclusive": "2027-05-15",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "School holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة مدرسية",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-eid-2027-05-15@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "eid",
+      "start": "2027-05-15",
+      "endExclusive": "2027-05-16",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Eid holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة العيد",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-adha-2027-05-16@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "adha",
+      "start": "2027-05-16",
+      "endExclusive": "2027-05-17",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Eid Al-Adha",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "عيد الأضحى",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-eid-2027-05-17@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "eid",
+      "start": "2027-05-17",
+      "endExclusive": "2027-05-20",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Eid holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة العيد",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-school-2027-06-27@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "school",
+      "start": "2027-06-27",
+      "endExclusive": "2027-08-20",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "School holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة مدرسية",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    },
+    {
+      "id": "bae-sa-2027-national-2027-09-23@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "national",
+      "start": "2027-09-23",
+      "endExclusive": "2027-09-24",
+      "status": "CONFIRMED",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "Saudi National Day",
+        "description": "National occasion. Company leave arrangements require official confirmation."
+      },
+      "ar": {
+        "summary": "اليوم الوطني السعودي",
+        "description": "مناسبة وطنية؛ ترتيبات إجازة الشركة تحتاج تأكيدًا رسميًا."
+      }
+    },
+    {
+      "id": "bae-sa-2027-school-2027-11-21@saudi-aviation-calendar-2027.chatgpt.site",
+      "type": "school",
+      "start": "2027-11-21",
+      "endExclusive": "2027-11-26",
+      "status": "TENTATIVE",
+      "sequence": 0,
+      "updated": "20261223T000000Z",
+      "en": {
+        "summary": "School holidays",
+        "description": "Provisional date based on the supplied design calendar\\; verify the official schedule."
+      },
+      "ar": {
+        "summary": "إجازة مدرسية",
+        "description": "موعد مبدئي وفق التقويم المرفق؛ يرجى التحقق من الموعد الرسمي."
+      }
+    }
+  ]
+}
