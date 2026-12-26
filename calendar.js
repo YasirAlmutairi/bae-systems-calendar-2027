@@ -71,7 +71,6 @@ function render(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  $("connectLang").textContent=state.lang==="en"?"العربية":"English";
  $("connectAccept").href=calendarUrl().replace(/^https:/,"webcal:");
- $("calendarFile").href=calendarUrl();
  $("subscriptionUrl").value=calendarUrl();
  $("copyStatus").hidden=true;
  $("yearBtn").setAttribute("aria-pressed",state.view==="year");
@@ -110,9 +109,7 @@ function showConnect(){if(!connectDialog.open)connectDialog.showModal()}
 
 $("connectAccept").addEventListener("click",()=>{saveChoice("requested");$("copyStatus").textContent=t("subscriptionRequested");$("copyStatus").hidden=false;$("manualSubscribe").open=true;});
 $("connectLater").onclick=()=>{saveChoice("later");connectDialog.close()};
-$("calendarFile").addEventListener("click",()=>{saveChoice("requested");connectDialog.close()});
 $("subscriptionUrl").onclick=()=>{$("subscriptionUrl").select()};
-$("calendarCopy").onclick=async()=>{const status=$("copyStatus");try{await navigator.clipboard.writeText(calendarUrl());status.textContent=t("linkCopied");saveChoice("requested")}catch{status.textContent=t("copyFailed")+" "+calendarUrl()}status.hidden=false};
 
 connectDialog.addEventListener("cancel",()=>saveChoice("later"));
 /* Personal appointments stay entirely in the browser. */
