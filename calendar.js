@@ -82,7 +82,7 @@ function render(){
  $("prev").disabled=state.month===0;$("next").disabled=state.month===11;
  $("calendar").className=(state.view==="year"?"year-grid":"month-grid")+(state.hijri?"":" no-hijri")+(state.highlight?"":" no-hi");
  $("calendar").replaceChildren(...(state.view==="year"?Array.from({length:MONTHS},(_,m)=>monthCard(m)):[monthCard(state.month)]));
- $("legend").replaceChildren(...colors.filter(c=>state.lang!=="ar"||c!=="weekend").map(c=>{const item=elem("div","legend-item");item.setAttribute("role","listitem");item.append(elem("span","swatch "+c),elem("span",null,t(c)));return item}));
+ $("legend").replaceChildren(...colors.filter(c=>c!=="weekend").map(c=>{const item=elem("div","legend-item");item.setAttribute("role","listitem");item.append(elem("span","swatch "+c),elem("span",null,t(c)));return item}));
  if(appointments.length){const item=elem("div","legend-item personal-legend");item.setAttribute("role","listitem");item.append(elem("span","personal-swatch"),elem("span",null,t("personalMark")));$("legend").append(item)}
  $("events").replaceChildren(...keyEvents.map(e=>{const b=elem("button","event-card "+e.type);b.type="button";const end=new Date(new Date(e.event.endExclusive+"T12:00:00Z").getTime()-86400000);const range=dateFormat(e.date,{day:"numeric",month:"short"})+(key(end)!==key(e.date)?" – "+dateFormat(end,{day:"numeric",month:"short"}):"");b.append(elem("span","event-status",t(e.event.status==="CONFIRMED"?"confirmed":"tentative")),elem("div","event-date",range),elem("div","event-label",t(e.label)),elem("div","event-hijri",hFormat(e.date,{day:"numeric",month:"long",year:"numeric"})));b.onclick=()=>openDate(e.date);return b}));
  $("googleSubscribe").href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl";
