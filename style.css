@@ -393,3 +393,18 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .layout-toolbar>span:first-child{width:100%}
   .layout-options{width:100%}
 }
+
+
+/* Arabic weekday names remain readable in every year layout. */
+@media screen {
+ html[dir="rtl"] .month-card {container:arabic-month / inline-size}
+ html[dir="rtl"] .year-grid:is([data-layout="3"],[data-layout="4"]) .month-card {container:fit-month arabic-month / inline-size}
+ html[dir="rtl"] .weekday {letter-spacing:0;white-space:nowrap}
+ @container arabic-month (max-width:310px) {
+  html[dir="rtl"] .weekday {font-size:clamp(6px,3.5cqw,11px)}
+ }
+ @container arabic-month (max-width:190px) {
+  html[dir="rtl"] .weekday {font-size:0}
+  html[dir="rtl"] .weekday::after {content:attr(data-short);font-size:clamp(7px,6cqw,10px)}
+ }
+}

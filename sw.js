@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="bae-calendar-app-v17";
-const SHELL=["./","style.css?v=17.0","dashboard-core.js?v=17.0","calendar-data.js?v=17.0","appointments-core.js?v=17.0","calendar.js?v=17.0","manifest.webmanifest","app-icon-180.png","app-icon-192.png","app-icon-512.png","calendar-art.webp"];
+const CACHE="bae-calendar-app-v18";
+const SHELL=["./","style.css?v=18.0","dashboard-core.js?v=18.0","calendar-data.js?v=18.0","appointments-core.js?v=18.0","calendar.js?v=18.0","manifest.webmanifest","app-icon-180.png","app-icon-192.png","app-icon-512.png","calendar-art.webp"];
 const PATHS=new Set(SHELL.map(path=>new URL(path,self.registration.scope).pathname));
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new URL(path,self.registration.scope).href))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith("bae-calendar-app-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
