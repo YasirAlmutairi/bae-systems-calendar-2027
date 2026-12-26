@@ -36,7 +36,7 @@ Object.assign(copy.ar,{safariInstall:"فتح في Safari والتثبيت",openS
 Object.assign(copy.en,{darkMode:"Dark mode",lightMode:"Light mode"});
 Object.assign(copy.ar,{darkMode:"الوضع الليلي",lightMode:"الوضع العادي"});
 const t=k=>copy[state.lang][k]||k;
-const SITE_URL="https://yasir2143.github.io/bae-systems-calendar-2027/";
+const SITE_URL="https://yasiralmutairi.github.io/bae-systems-calendar-2027/";
 const calendarUrl=()=>new URL(state.lang==="ar"?"BAE-Systems-2027-AR.ics":"BAE-Systems-2027.ics",SITE_URL).href;
 const locale=()=>state.lang==="ar"?"ar-SA-u-ca-gregory":"en-GB";
 const hl=()=>state.lang==="ar"?"ar-SA-u-ca-islamic-umalqura":"en-u-ca-islamic-umalqura";
